@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #fce4ec; /* Light pink background */
+            margin: 0;
+            overflow: hidden; /* Prevents scrolling when button gets huge */
+        }
+
+        .container {
+            text-align: center;
+            position: relative;
+        }
+
+        h1 {
+            color: #d81b60; /* Dark pink text */
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        /* The cute bear gif */
+        .gif-container img {
+            width: 200px;
+            height: auto;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        #yesBtn {
+            background-color: #2ecc71; /* Green color */
+            color: white;
+            box-shadow: 0 5px 15px rgba(46, 204, 113, 0.4);
+        }
+
+        #noBtn {
+            background-color: #e74c3c; /* Red color */
+            color: white;
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+        }
+
+        /* Styles for the success message (hidden by default) */
+        #success-message {
+            display: none;
+            text-align: center;
+        }
+
+        #success-message h1 {
+            font-size: 3rem;
+            color: #d81b60;
+        }
+        
+    </style>
+</head>
+<body>
+
+    <div class="container" id="main-container">
+        <div class="gif-container">
+            <img src="https://media1.tenor.com/m/nB_JCqO8qAEAAAAC/cartoon-love.gif" alt="Cute Bear">
+        </div>
+        <h1>Will you be my Valentine?</h1>
+        <div class="buttons">
+            <button class="btn" id="yesBtn" onclick="acceptLove()">Yes</button>
+            <button class="btn" id="noBtn" onclick="rejectLove()">No</button>
+        </div>
+    </div>
+
+    <div id="success-message">
+        <div class="gif-container">
+            <img src="https://media1.tenor.com/m/JcaC6j4QZq8AAAAC/mochi-cat-love.gif" alt="Happy Bear">
+        </div>
+        <h1>Yay! I knew you would say yes! ❤️</h1>
+    </div>
+
+    <script>
+        let fontSize = 1.2; // Initial font size for Yes button
+        let padding = 15;   // Initial padding for Yes button
+        
+        const messages = [
+            "No",
+            "Are you sure?",
+            "Really sure?",
+            "Think again!",
+            "Last chance!",
+            "Surely not?",
+            "You might regret this!",
+            "Give it another thought!",
+            "Are you absolutely certain?",
+            "This could be a mistake!",
+            "Have a heart!",
+            "Don't be so cold!",
+            "Change of heart?",
+            "Wouldn't you reconsider?",
+            "Is that your final answer?",
+            "You're breaking my heart ;(",
+        ];
+
+        let messageIndex = 0;
+
+        function rejectLove() {
+            const yesBtn = document.getElementById('yesBtn');
+            const noBtn = document.getElementById('noBtn');
+
+            // 1. Make Yes button bigger
+            fontSize += 0.5; // Increase font size
+            padding += 5;    // Increase padding
+            
+            yesBtn.style.fontSize = `${fontSize}rem`;
+            yesBtn.style.padding = `${padding}px ${padding * 2}px`;
+
+            // 2. Change the text on the No button
+            messageIndex = (messageIndex + 1) % messages.length;
+            noBtn.innerText = messages[messageIndex];
+        }
+
+        function acceptLove() {
+            // Hide the question container
+            document.getElementById('main-container').style.display = 'none';
+            // Show the success message
+            document.getElementById('success-message').style.display = 'block';
+        }
+    </script>
+
+</body>
+</html>
